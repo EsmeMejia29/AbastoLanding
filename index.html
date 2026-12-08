@@ -3,15 +3,98 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abasto | Pedidos al por mayor entre restaurantes y distribuidores en El Salvador</title>
-  <meta name="description" content="Compra y vende insumos al por mayor en San Salvador y La Libertad. Registro gratis, pagos asegurados con Wompi antes del despacho y liquidaciones cada viernes.">
+  
+  <!-- Título y Descripción SEO Principal -->
+  <title>Abasto SV | Plataforma B2B de Insumos al por Mayor en El Salvador</title>
+  <meta name="description" content="Abasto SV conecta restaurantes con distribuidores mayoristas verificados en San Salvador y La Libertad. Registro gratis, pagos seguros vía Wompi antes del despacho y liquidaciones semanales.">
+  <meta name="keywords" content="Abasto SV, Abasto El Salvador, distribuidores mayoristas El Salvador, insumos para restaurantes San Salvador, proveedores restaurantes La Libertad, plataforma B2B alimentos">
+  <meta name="author" content="Lumina Projects, S.A.S. de C.V.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  
+  <!-- URL Canónica y Geolocalización -->
+  <link rel="canonical" href="https://abastosv.vercel.app/" />
+  <meta name="geo.region" content="SV" />
+  <meta name="geo.placename" content="Santa Tecla, La Libertad, El Salvador" />
+
+  <!-- Open Graph (Para que se vea profesional al compartir en WhatsApp y Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Abasto SV">
+  <meta property="og:locale" content="es_SV">
+  <meta property="og:url" content="https://abastosv.vercel.app/">
+  <meta property="og:title" content="Abasto SV | Pedidos al por mayor entre restaurantes y distribuidores">
+  <meta property="og:description" content="Conecta tu restaurante o distribuidora en El Salvador. Catálogo gratis, pagos asegurados con Wompi antes del envío y depósitos cada viernes.">
+  <!-- Si subes una imagen de portada (1200x630px) a tu proyecto, descomenta la siguiente línea: -->
+  <!-- <meta property="og:image" content="https://abastosv.vercel.app/og-abasto.png"> -->
+
+  <!-- Tarjeta para X / Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Abasto SV | Plataforma B2B en El Salvador">
+  <meta name="twitter:description" content="Compra y vende insumos al por mayor para restaurantes en San Salvador y La Libertad.">
+
+  <!-- Verificación de Google Search Console -->
+  <meta name="google-site-verification" content="Ef4DvOmjxTXYT26gHfHV0XZG6VTzVd8PGVqTgjQ-v84" />
+  <meta name="google-site-verification" content="Qd4NPmneVNQaSOa9HAyhdnqon3iCFzECf3YZm0qxrH4" />
+
+  <!-- Fuentes y Estilos -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
-  <meta name="google-site-verification" content="Ef4DvOmjxTXYT26gHfHV0XZG6VTzVd8PGVqTgjQ-v84" />
-  <meta name="google-site-verification" content="Qd4NPmneVNQaSOa9HAyhdnqon3iCFzECf3YZm0qxrH4" />
+  <!-- Datos Estructurados (Schema.org) para que Google entienda la marca Abasto SV -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Abasto SV",
+        "alternateName": ["Abasto", "Abasto El Salvador"],
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "url": "https://abastosv.vercel.app/",
+        "description": "Plataforma web B2B en El Salvador que conecta restaurantes con distribuidores mayoristas verificados, con pagos anticipados mediante Wompi y liquidaciones semanales.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "Registro y publicación de catálogo gratuitos"
+        },
+        "provider": {
+          "@type": "Organization",
+          "name": "Lumina Projects, S.A.S. de C.V.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Santa Tecla",
+            "addressRegion": "La Libertad",
+            "addressCountry": "SV"
+          }
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Cuánto cuesta registrarse o subir mi catálogo como distribuidor en Abasto SV?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Registrarse y publicar tu catálogo es 100% gratis, sin mensualidades. Únicamente se descuenta una comisión del 5% sobre las ventas concretadas dentro de la plataforma."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué garantía tienen los distribuidores de recibir su pago?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "El restaurante paga el pedido por adelantado en línea mediante Wompi (Banco Agrícola) antes de que el distribuidor despache la mercancía, y las ventas liquidadas se transfieren cada viernes."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- GSAP & ScrollTrigger -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
