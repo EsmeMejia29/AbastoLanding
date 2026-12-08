@@ -3,27 +3,147 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Abasto | Conexión & Suministro B2B</title>
-  <meta name="description" content="Plataforma B2B para pedidos automatizados, control de abastecimiento y gestión centralizada entre restaurantes y distribuidores en El Salvador.">
+  <title>Abasto | Pedidos al por mayor entre restaurantes y distribuidores en El Salvador</title>
+  <meta name="description" content="Compra y vende insumos al por mayor en San Salvador y La Libertad. Registro gratis, pagos asegurados con Wompi antes del despacho y liquidaciones cada viernes.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <meta name="google-site-verification" content="Ef4DvOmjxTXYT26gHfHV0XZG6VTzVd8PGVqTgjQ-v84" />
+  <meta name="google-site-verification" content="Qd4NPmneVNQaSOa9HAyhdnqon3iCFzECf3YZm0qxrH4" />
+
+  <!-- GSAP & ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="app.js" defer></script>
+
+  <style>
+    /* Asegura que las tarjetas de pasos siempre tengan layout visible */
+    #como-funciona .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    /* Estilos para el acordeón de FAQ */
+    .faq-filter-bar {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .faq-tab-btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #1e293b;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .faq-tab-btn.active {
+      background: #1C4E77;
+      color: #ffffff;
+      border-color: #1C4E77;
+      box-shadow: 0 8px 20px rgba(28, 78, 119, 0.2);
+    }
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    .faq-item {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .faq-item:hover, .faq-item.open {
+      border-color: #26A69A;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+    .faq-question {
+      width: 100%;
+      text-align: left;
+      padding: 1.25rem 1.5rem;
+      background: none;
+      border: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      cursor: pointer;
+    }
+    .faq-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: #1C4E77;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+      background: #26A69A;
+      color: #ffffff;
+    }
+    .faq-answer {
+      height: 0;
+      overflow: hidden;
+      padding: 0 1.5rem;
+      color: #475569;
+      line-height: 1.65;
+      font-size: 0.97rem;
+    }
+    .faq-answer-inner {
+      padding-bottom: 1.35rem;
+    }
+    .faq-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      margin-bottom: 0.45rem;
+      background: #e6f4f1;
+      color: #1d7a70;
+    }
+    .faq-tag.rest {
+      background: #e8f0f8;
+      color: #1C4E77;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Top Notification -->
+  <!-- Barra Superior -->
   <div class="top-banner">
     <div class="container banner-inner">
-      <span class="badge-pill">Plataforma Web</span>
-      <span>Conecta tu restaurante con distribuidores verificados de San Salvador y La Libertad</span>
-      <a href="#probar-app" class="banner-link">Ver &rarr;</a>
+      <span class="badge-pill">El Salvador</span>
+      <span>Pedidos directos entre restaurantes y distribuidores de San Salvador y La Libertad</span>
+      <a href="#probar-app" class="banner-link">Probar ahora &rarr;</a>
     </div>
   </div>
 
-  <!-- Navbar Glassmorphism -->
+  <!-- Navbar -->
   <header class="navbar" id="navbar">
     <div class="container nav-container">
       <a href="#" class="brand-link">
@@ -36,7 +156,7 @@
         </div>
         <div class="brand-text">
           <span class="brand-title">ABASTO</span>
-          <span class="brand-subtitle">Plataforma B2B</span>
+          <span class="brand-subtitle">Compras Mayoristas</span>
         </div>
       </a>
 
@@ -47,15 +167,16 @@
       </button>
 
       <nav class="nav-menu" id="navMenu">
-        <a href="#interactivo" class="nav-link">Vista Previa</a>
-        <a href="#beneficios" class="nav-link">Beneficios</a>
-        <a href="#equipo" class="nav-link">Equipo</a>
+        <a href="#interactivo" class="nav-link">Cómo se ve</a>
+        <a href="#beneficios" class="nav-link">Por qué Abasto</a>
+        <a href="#como-funciona" class="nav-link">Pasos</a>
+        <a href="#preguntas-frecuentes" class="nav-link">Preguntas Frecuentes</a>
         <div class="nav-cta-group">
-          <a href="https://abasto-flame.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-nav">
-            Ingresar
+          <a href="https://abasto-sv.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-outline-nav">
+            Entrar
           </a>
-          <a href="https://abasto-flame.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary-nav">
-            <span>Abrir App</span>
+          <a href="https://abasto-sv.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary-nav">
+            <span>Crear Cuenta Gratis</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </a>
         </div>
@@ -68,58 +189,58 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
-          <div class="hero-badge reveal">
+          <div class="hero-badge gsap-hero">
             <span class="pulse-indicator"></span>
-            Directorio y Gestión B2B en Tiempo Real
+            Abastecimiento directo en El Salvador
           </div>
           
-          <h1 class="hero-title reveal">
-            La plataforma para pedir, gestionar y <span class="gradient-text">analizar tus compras de restaurante</span>
+          <h1 class="hero-title gsap-hero">
+            Pide insumos al por mayor sin <span class="gradient-text">perder pedidos en chats</span> ni cotizar uno por uno
           </h1>
           
-          <p class="hero-description reveal">
-            Un marketplace directo para restaurantes independientes y distribuidores. Explora catálogos por rubro, califica con estrellas, comunícate por chat interno y controla cada dólar en tu panel de analítica.
+          <p class="hero-description gsap-hero">
+            Conectamos cocinas con distribuidores verificados. Los restaurantes arman su carrito con precios claros y pagan en línea; los distribuidores reciben órdenes listas para despachar con el dinero ya asegurado.
           </p>
 
-          <div class="hero-actions reveal">
-            <a href="#interactivo" class="btn btn-teal btn-lg glow-effect">
-              <span>Explorar Funciones</span>
+          <div class="hero-actions gsap-hero">
+            <a href="https://abasto-sv.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-lg glow-effect">
+              <span>Registrar mi Negocio Gratis</span>
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </a>
-            <a href="https://abasto-flame.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-lg">
-              <span>Ingresar a la Plataforma</span>
+            <a href="#interactivo" class="btn btn-navy btn-lg">
+              <span>Ver por dentro</span>
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6M15 3h6v6M10 14L21 3"/></svg>
             </a>
           </div>
 
-          <!-- Micro Métricas Reales -->
-          <div class="hero-kpis reveal">
+          <!-- Métricas Claras -->
+          <div class="hero-kpis gsap-hero">
             <div class="kpi-card-visual">
-              <div class="kpi-icon-box">⭐</div>
+              <div class="kpi-icon-box">🔒</div>
               <div>
-                <span class="kpi-val">5.0</span>
-                <span class="kpi-label">Reseñas mutuas</span>
+                <span class="kpi-val">Wompi</span>
+                <span class="kpi-label">Cobro previo al envío</span>
               </div>
             </div>
             <div class="kpi-card-visual">
-              <div class="kpi-icon-box">💬</div>
+              <div class="kpi-icon-box">📅</div>
               <div>
-                <span class="kpi-val">Chat</span>
-                <span class="kpi-label">Mensajes directos</span>
+                <span class="kpi-val">Viernes</span>
+                <span class="kpi-label">Depósitos semanales</span>
               </div>
             </div>
             <div class="kpi-card-visual">
-              <div class="kpi-icon-box">📊</div>
+              <div class="kpi-icon-box">💸</div>
               <div>
-                <span class="kpi-val">100%</span>
-                <span class="kpi-label">Control de gastos</span>
+                <span class="kpi-val">$0</span>
+                <span class="kpi-label">Sin mensualidades</span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Terminal Interactivo del Gateway -->
-        <div class="hero-interactive reveal" id="probar-app">
+        <!-- Terminal Interactivo -->
+        <div class="hero-interactive gsap-hero-card" id="probar-app">
           <div class="terminal-card">
             <div class="terminal-header">
               <div class="terminal-dots">
@@ -127,7 +248,7 @@
                 <span class="dot yellow"></span>
                 <span class="dot green"></span>
               </div>
-              <div class="terminal-title">abasto-flame.vercel.app</div>
+              <div class="terminal-title">abasto-sv.vercel.app</div>
             </div>
 
             <div class="terminal-body">
@@ -140,43 +261,43 @@
                   </svg>
                 </div>
                 <h3>ABASTO</h3>
-                <p class="tagline">Conexión & Suministro B2B</p>
-                <div class="gateway-prompt">Plataforma B2B de Abastecimiento</div>
-                <p class="gateway-subprompt">Selecciona tu tipo de perfil para continuar:</p>
+                <p class="tagline">Compras y Ventas Mayoristas</p>
+                <div class="gateway-prompt">Activa tu cuenta en menos de 5 minutos</div>
+                <p class="gateway-subprompt">Elige cómo vas a usar la plataforma:</p>
               </div>
 
-              <!-- Selector Reactivo de Roles -->
+              <!-- Selector de Roles -->
               <div class="profile-switch-container">
                 <button type="button" class="profile-tab active" data-role="restaurante" id="tabRestaurante">
                   <span class="check-icon">✓</span>
-                  <span>Restaurante</span>
+                  <span>Soy Restaurante</span>
                 </button>
                 <button type="button" class="profile-tab" data-role="distribuidor" id="tabDistribuidor">
                   <span class="truck-icon">🚚</span>
-                  <span>Distribuidor</span>
+                  <span>Soy Distribuidor</span>
                 </button>
               </div>
 
-              <!-- Vista Dinámica del Perfil Seleccionado -->
+              <!-- Vista Dinámica del Perfil -->
               <div class="role-preview-card" id="rolePreviewCard">
                 <div class="role-feature-item">
                   <div class="rf-icon" id="rfIcon">🏪</div>
                   <div class="rf-text">
                     <strong id="roleTitle">Perfil: Restaurante</strong>
-                    <p id="roleDescription">Explora proveedores por rubro, califica su servicio, chatea directo y analiza tus gastos mensuales.</p>
+                    <p id="roleDescription">Compara precios por rubro, arma pedidos en minutos, chatea directo por orden y controla cuánto gastas cada mes.</p>
                   </div>
                 </div>
               </div>
 
-              <a href="https://abasto-flame.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-block btn-launch" id="btnLaunchTarget">
-                <span>Continuar a la App</span>
+              <a href="https://abasto-sv.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-block btn-launch" id="btnLaunchTarget">
+                <span>Entrar como Restaurante</span>
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
 
               <div class="terminal-footer">
-                <a href="https://abasto-flame.vercel.app/" target="_blank" rel="noopener noreferrer" class="admin-link">
+                <a href="https://abasto-sv.vercel.app/" target="_blank" rel="noopener noreferrer" class="admin-link">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-                  <span>Acceso Administrativo Abasto</span>
+                  <span>Ir directo a abasto-sv.vercel.app</span>
                 </a>
               </div>
             </div>
@@ -185,33 +306,32 @@
       </div>
     </section>
 
-    <!-- Módulo Visual Interactivo: Dos Lados de la App -->
+    <!-- Vista Previa Interactiva -->
     <section class="section bg-light" id="interactivo">
       <div class="container">
-        <div class="section-badge-center">Arquitectura del Sistema</div>
-        <h2 class="section-title-center">Diseñada a la medida de tu operación</h2>
-        <p class="section-subtitle-center">
-          Una interfaz pensada específicamente para lo que necesita el restaurante al abastecerse y el distribuidor al vender.
+        <div class="section-badge-center gsap-fade">Vista Previa</div>
+        <h2 class="section-title-center gsap-fade">Dos paneles hechos para el trabajo diario</h2>
+        <p class="section-subtitle-center gsap-fade">
+          Cambia de pestaña para ver cómo lo usa el encargado de compras del restaurante y cómo lo maneja el distribuidor desde su bodega.
         </p>
 
-        <!-- Selector Tabs de la Plataforma -->
-        <div class="app-showcase-tabs">
+        <div class="app-showcase-tabs gsap-fade">
           <button class="showcase-tab active" data-showcase="restaurante">
-            <span class="tab-icon">🍽️</span> Vista del Restaurante
+            <span class="tab-icon">🍽️</span> Así compra el Restaurante
           </button>
           <button class="showcase-tab" data-showcase="distribuidor">
-            <span class="tab-icon">📦</span> Vista del Distribuidor
+            <span class="tab-icon">📦</span> Así vende el Distribuidor
           </button>
         </div>
 
         <!-- Panel 1: Restaurante -->
         <div class="showcase-view active" id="viewRestaurante">
           <div class="features-columns-grid">
-            <div class="feature-mock-card">
+            <div class="feature-mock-card gsap-card">
               <div class="f-header">
-                <span class="f-pill">Catálogo Multirubro</span>
-                <h4>Directorio de Proveedores Verificados</h4>
-                <p>Encuentra insumos clasificados con filtros rápidos y calificaciones visibles.</p>
+                <span class="f-pill">Proveedores por Rubro</span>
+                <h4>Encuentra insumos sin andar preguntando precios</h4>
+                <p>Revisa catálogos por categoría con precios actualizados, mínimo de compra y días de ruta.</p>
               </div>
               <div class="mock-filter-row">
                 <span class="m-pill active">Todos</span>
@@ -222,71 +342,71 @@
                 <span class="m-pill">Desechables</span>
               </div>
               <div class="mock-distributor-item">
-                <div class="dist-avatar">🏬</div>
+                <div class="dist-avatar">🧀</div>
                 <div class="dist-meta">
-                  <strong>Distribuidora</strong>
-                  <span>Desechables y Empaques &bull; Rutas matutinas</span>
+                  <strong>Lácteos y Derivados SV</strong>
+                  <span>Entrega Lun a Sáb &bull; San Salvador y Santa Tecla</span>
                 </div>
                 <div class="dist-rating">
-                  <span class="star">★</span> 5.0 (0)
+                  <span class="star">★</span> 5.0
                 </div>
               </div>
             </div>
 
-            <div class="feature-mock-card">
+            <div class="feature-mock-card gsap-card">
               <div class="f-header">
-                <span class="f-pill">Gestión de Órdenes</span>
-                <h4>Seguimiento, Chat & Calificaciones</h4>
-                <p>Comunícate por mensaje interno por cada pedido sin salir de la plataforma.</p>
+                <span class="f-pill">Orden y Chat</span>
+                <h4>Todo queda anotado en el pedido</h4>
+                <p>Si necesitas aclarar horario de descarga o entrega, escribes directo dentro de esa orden.</p>
               </div>
               <div class="mock-order-box">
                 <div class="order-top">
                   <span class="order-id">ORD-2026-807</span>
-                  <span class="order-status-badge">Confirmado</span>
+                  <span class="order-status-badge">Pagado con Wompi</span>
                 </div>
                 <div class="order-content-preview">
-                  <p>2 x Bandeja de plástico ($14.90)</p>
-                  <p>2 x Platos desechables ($11.22)</p>
-                  <strong>Total: $26.12</strong>
+                  <p>2 x Queso Duro Viejo (Bloque 10 lb)</p>
+                  <p>3 x Crema Pura (Galón)</p>
+                  <strong>Total pagado: $64.50</strong>
                 </div>
                 <div class="order-actions-bar">
-                  <span class="btn-micro-chat">💬 Chat Directo</span>
+                  <span class="btn-micro-chat">💬 Escribir al proveedor</span>
                   <span class="btn-micro-rate">★ Calificar</span>
                 </div>
               </div>
             </div>
 
-            <div class="feature-mock-card">
+            <div class="feature-mock-card gsap-card">
               <div class="f-header">
-                <span class="f-pill">Mis Gastos</span>
-                <h4>Control y Analítica Financiera</h4>
-                <p>Visualiza en qué se va el presupuesto de tu restaurante por insumo y por proveedor.</p>
+                <span class="f-pill">Control de Gastos</span>
+                <h4>Sabe exactamente cuánto se va en insumos</h4>
+                <p>Olvídate de sumar cuentas a mano a fin de mes. La app desglosa tus compras por categoría.</p>
               </div>
               <div class="mock-stats-mini-grid">
                 <div class="m-stat-box">
-                  <span class="label">Gasto Total</span>
-                  <span class="val">$108.16</span>
+                  <span class="label">Mes Actual</span>
+                  <span class="val">$1,420</span>
                 </div>
                 <div class="m-stat-box">
-                  <span class="label">Pedidos Hechos</span>
-                  <span class="val">7</span>
+                  <span class="label">Órdenes</span>
+                  <span class="val">14</span>
                 </div>
                 <div class="m-stat-box">
-                  <span class="label">Ticket Promedio</span>
-                  <span class="val">$15.45</span>
+                  <span class="label">Promedio</span>
+                  <span class="val">$101.40</span>
                 </div>
               </div>
               <div class="mock-bars-wrapper">
                 <div class="bar-row">
-                  <span>Bandeja de plástico</span>
-                  <strong>$74.50</strong>
+                  <span>Lácteos y Derivados</span>
+                  <strong>$640.00</strong>
                 </div>
-                <div class="mock-bar-fill"><div class="fill" style="width: 75%;"></div></div>
+                <div class="mock-bar-fill"><div class="fill gsap-bar" data-width="75%" style="width: 0%;"></div></div>
                 <div class="bar-row">
-                  <span>Platos desechables</span>
-                  <strong>$33.66</strong>
+                  <span>Empaques y Desechables</span>
+                  <strong>$310.00</strong>
                 </div>
-                <div class="mock-bar-fill"><div class="fill" style="width: 35%;"></div></div>
+                <div class="mock-bar-fill"><div class="fill gsap-bar" data-width="42%" style="width: 0%;"></div></div>
               </div>
             </div>
           </div>
@@ -297,77 +417,77 @@
           <div class="features-columns-grid">
             <div class="feature-mock-card">
               <div class="f-header">
-                <span class="f-pill">Despacho</span>
-                <h4>Lista Ordenada de Pedidos</h4>
-                <p>Monitorea pedidos entrantes, montos netos a recibir y cambia el estado con un clic.</p>
+                <span class="f-pill">Cero Riesgo de Impago</span>
+                <h4>El pedido ya viene pagado antes de salir</h4>
+                <p>No despachas a ciegas ni persigues cobros. Ves el neto exacto que te cae el viernes.</p>
               </div>
               <div class="mock-dist-dispatch-box">
                 <div class="dispatch-header">
-                  <span class="badge-status-pend">Pendiente</span>
+                  <span class="badge-status-pend">Pagado - Listo para Ruta</span>
                   <span class="order-code">ORD-2026-238</span>
                 </div>
                 <div class="dispatch-body">
                   <strong>Restaurante Solicitante</strong>
-                  <p>1 x Bandeja de plástico &bull; $7.45</p>
-                  <div class="dispatch-net">Tu pago neto a recibir: <strong>$7.08</strong></div>
+                  <p>Pedido mayorista confirmado &bull; $100.00</p>
+                  <div class="dispatch-net">Tu depósito neto (95%): <strong>$95.00</strong></div>
                 </div>
                 <div class="order-actions-bar">
                   <span class="btn-micro-chat">💬 Chat</span>
-                  <span class="btn-micro-status">Estado: En Ruta &darr;</span>
+                  <span class="btn-micro-status">Marcar: En Ruta &darr;</span>
                 </div>
               </div>
             </div>
 
             <div class="feature-mock-card">
               <div class="f-header">
-                <span class="f-pill">Mi Catálogo</span>
-                <h4>Gestión Rápida de Insumos</h4>
-                <p>Publica productos con imagen, categoría y edita precios en segundos.</p>
+                <span class="f-pill">Tus Reglas</span>
+                <h4>Tú pones precios, zonas y mínimo de compra</h4>
+                <p>Sube o edita tus productos en segundos sin pagar inscripción ni cuotas mensuales.</p>
               </div>
               <div class="mock-catalog-list">
                 <div class="catalog-row">
+                  <div class="cat-img">🧀</div>
+                  <div class="cat-info">
+                    <strong>Queso Mozzarella (Bloque 5 lb)</strong>
+                    <span>Lácteos &bull; Ruta AMSS</span>
+                  </div>
+                  <div class="cat-price">$18.50 ✏️</div>
+                </div>
+                <div class="catalog-row">
                   <div class="cat-img">📦</div>
                   <div class="cat-info">
-                    <strong>Bandeja de plástico (50 uds)</strong>
-                    <span>Desechables y Empaques</span>
+                    <strong>Bandeja Térmica (50 uds)</strong>
+                    <span>Desechables &bull; Mín. $25.00</span>
                   </div>
                   <div class="cat-price">$7.30 ✏️</div>
                 </div>
-                <div class="catalog-row">
-                  <div class="cat-img">🍽️</div>
-                  <div class="cat-info">
-                    <strong>Platos desechables (50 uds)</strong>
-                    <span>Desechables y Empaques</span>
-                  </div>
-                  <div class="cat-price">$5.50 ✏️</div>
-                </div>
-                <div class="btn-add-item-mock">+ Agregar Insumo</div>
+                <div class="btn-add-item-mock">+ Agregar Producto Gratis</div>
               </div>
             </div>
 
             <div class="feature-mock-card">
               <div class="f-header">
-                <span class="f-pill">CRM & Reseñas</span>
-                <h4>Rendimiento Comercial & Clientes</h4>
-                <p>Visualiza tus clientes principales, facturación acumulada y reputación.</p>
+                <span class="f-pill">Liquidación Semanal</span>
+                <h4>Transferencia puntual cada viernes</h4>
+                <p>Recibes el consolidado de tus entregas directo en tu cuenta bancaria con el detalle de cada venta.</p>
               </div>
               <div class="mock-stats-mini-grid">
                 <div class="m-stat-box">
-                  <span class="label">Facturación</span>
-                  <span class="val">$82.04</span>
+                  <span class="label">Semana</span>
+                  <span class="val">$1,280</span>
                 </div>
                 <div class="m-stat-box">
-                  <span class="label">Despachos</span>
-                  <span class="val">4</span>
+                  <span class="label">Entregas</span>
+                  <span class="val">11</span>
                 </div>
                 <div class="m-stat-box">
-                  <span class="label">Ticket Prom.</span>
-                  <span class="val">$20.51</span>
+                  <span class="label">Pago</span>
+                  <span class="val">Viernes</span>
                 </div>
               </div>
               <div class="mock-review-container">
-                <div class="review-label">⭐ Reseñas Recibidas</div>
-                <p class="review-status">Construye reputación con cada entrega confirmada.</p>
+                <div class="review-label">⭐ Más restaurantes sin contratar más vendedores</div>
+                <p class="review-status">Tu catálogo visible 24/7 frente a cocinas activas.</p>
               </div>
             </div>
           </div>
@@ -375,77 +495,77 @@
       </div>
     </section>
 
-    <!-- Resumen de Ventajas Comparativas -->
+    <!-- Comparativa -->
     <section class="section" id="beneficios">
       <div class="container">
-        <div class="section-badge-center">Beneficios Clave</div>
-        <h2 class="section-title-center">La diferencia de operar con Abasto</h2>
-        <p class="section-subtitle-center">
-          Olvídate de la información dispersa y los canales informales. Abasto centraliza la comunicación y la gestión en un solo lugar.
+        <div class="section-badge-center gsap-fade">Antes vs. Ahora</div>
+        <h2 class="section-title-center gsap-fade">Lo que cambia cuando ordenas tus compras</h2>
+        <p class="section-subtitle-center gsap-fade">
+          Menos tiempo persiguiendo mensajes sueltos y más control sobre el inventario y el dinero.
         </p>
 
         <div class="visual-comparison-grid">
-          <div class="vis-card bad-side">
+          <div class="vis-card bad-side gsap-compare-left">
             <div class="vis-card-header">
-              <span class="vis-badge bad">✕ Modo Tradicional</span>
-              <h3>El desorden de libretas y mensajes dispersos</h3>
+              <span class="vis-badge bad">✕ Como se hace hoy</span>
+              <h3>Notas de voz perdidas y cuentas en el aire</h3>
             </div>
             
             <div class="vis-items-list">
               <div class="vis-item">
                 <div class="vis-item-icon bad">💬</div>
                 <div class="vis-item-content">
-                  <strong>Conversaciones desorganizadas</strong>
-                  <p>Mensajes sueltos en canales personales que se confunden y se traspapelan sin comprobante.</p>
+                  <strong>Pedidos regados en chats personales</strong>
+                  <p>Un audio a medianoche, un mensaje sin leer y al día siguiente llega incompleto lo de cocina.</p>
                 </div>
               </div>
 
               <div class="vis-item">
-                <div class="vis-item-icon bad">❓</div>
+                <div class="vis-item-icon bad">⏳</div>
                 <div class="vis-item-content">
-                  <strong>Sin calificaciones ni reputación</strong>
-                  <p>Es imposible saber qué distribuidores cumplen y tienen buena valoración de otros locales.</p>
+                  <strong>Horas perdidas pidiendo cotizaciones</strong>
+                  <p>Escribirle a cinco proveedores distintos solo para saber quién tiene producto y a qué precio.</p>
                 </div>
               </div>
 
               <div class="vis-item">
                 <div class="vis-item-icon bad">📑</div>
                 <div class="vis-item-content">
-                  <strong>Precios y compras a ciegas</strong>
-                  <p>El dueño o cocinero no sabe cuánto gastó en el mes ni qué insumo representa su mayor costo.</p>
+                  <strong>Cero claridad al cierre del mes</strong>
+                  <p>Tickets de papel sueltos y sin saber qué insumo subió de precio o cuánto se gastó por rubro.</p>
                 </div>
               </div>
             </div>
           </div>
 
-          <div class="vis-card good-side">
+          <div class="vis-card good-side gsap-compare-right">
             <div class="vis-card-header">
-              <span class="vis-badge good">✓ Con Abasto</span>
-              <h3>Plataforma centralizada y con datos claros</h3>
+              <span class="vis-badge good">✓ Operando con Abasto</span>
+              <h3>Órdenes claras, cobro seguro y respaldo</h3>
             </div>
 
             <div class="vis-items-list">
               <div class="vis-item">
-                <div class="vis-item-icon good">💬</div>
+                <div class="vis-item-icon good">🛒</div>
                 <div class="vis-item-content">
-                  <strong>Chat directo por cada pedido</strong>
-                  <p>Mensajería integrada dentro de la app para coordinar detalles puntuales de cada orden de compra.</p>
+                  <strong>Carritos exactos las 24 horas</strong>
+                  <p>El restaurante pide en 2 minutos con precios fijos y el distribuidor recibe la orden limpia para armar.</p>
                 </div>
               </div>
 
               <div class="vis-item">
-                <div class="vis-item-icon good">⭐</div>
+                <div class="vis-item-icon good">🛡️</div>
                 <div class="vis-item-content">
-                  <strong>Calificaciones mutuas con estrellas</strong>
-                  <p>Tanto el restaurante como el distribuidor pueden calificarse con feedback transparente.</p>
+                  <strong>Pago asegurado con Wompi antes del envío</strong>
+                  <p>El cliente paga en línea al confirmar la orden; el distribuidor entrega con la tranquilidad de que ya está cobrado.</p>
                 </div>
               </div>
 
               <div class="vis-item">
                 <div class="vis-item-icon good">📈</div>
                 <div class="vis-item-content">
-                  <strong>CRM y Analítica de Gastos en vivo</strong>
-                  <p>Gráficos instantáneos de compras, ticket promedio y desglose de insumos más pedidos.</p>
+                  <strong>Historial de órdenes, reseñas y analítica</strong>
+                  <p>Cada pedido queda registrado con detalle de productos, montos y reportes claros de consumo mensual.</p>
                 </div>
               </div>
             </div>
@@ -454,56 +574,138 @@
       </div>
     </section>
 
-    <!-- Equipo Fundador -->
-    <section class="section bg-light" id="equipo">
+    <!-- Cómo Funciona -->
+    <section class="section bg-light" id="como-funciona">
       <div class="container">
-        <div class="section-badge-center">Equipo & Liderazgo</div>
-        <h2 class="section-title-center">Equipo Fundador</h2>
-        <p class="section-subtitle-center">
-          Desarrollando tecnología accesible para los negocios gastronómicos de El Salvador.
+        <div class="section-badge-center gsap-fade">Paso a Paso</div>
+        <h2 class="section-title-center gsap-fade">Así de simple funciona Abasto</h2>
+        <p class="section-subtitle-center gsap-fade">
+          Sin instalaciones complicadas ni contratos de permanencia.
         </p>
 
         <div class="team-grid">
-          <div class="team-card-visual">
-            <div class="avatar-badge">RS</div>
-            <h4>Reina Sosa</h4>
-            <span class="team-role">Chief Executive Officer</span>
-            <p>Estrategia global, alianzas institucionales y vinculación de proveedores clave.</p>
+          <div class="team-card-visual gsap-step">
+            <div class="avatar-badge">01</div>
+            <h4>Crea tu perfil gratis</h4>
+            <span class="team-role">Toma menos de 5 minutos</span>
+            <p>Elige si eres Restaurante o Distribuidor. Si vendes insumos, subes tu catálogo y defines tus zonas, horarios y mínimo de compra.</p>
           </div>
 
-          <div class="team-card-visual">
-            <div class="avatar-badge">EM</div>
-            <h4>Esmeralda Mejía</h4>
-            <span class="team-role">Chief Technology Officer</span>
-            <p>Arquitectura de software, seguridad de datos y desarrollo de la plataforma web.</p>
+          <div class="team-card-visual gsap-step">
+            <div class="avatar-badge">02</div>
+            <h4>Pedido y pago por adelantado</h4>
+            <span class="team-role">Pasarela Wompi (Banco Agrícola)</span>
+            <p>El restaurante selecciona los productos que necesita y paga la orden en la plataforma antes de que el distribuidor saque el pedido de bodega.</p>
           </div>
 
-          <div class="team-card-visual">
-            <div class="avatar-badge">ND</div>
-            <h4>Napoleón Díaz-Nuila</h4>
-            <span class="team-role">Chief Product Officer</span>
-            <p>Diseño de interfaz y experiencia de usuario para restaurantes y distribuidores.</p>
+          <div class="team-card-visual gsap-step">
+            <div class="avatar-badge">03</div>
+            <h4>Entrega y depósito los viernes</h4>
+            <span class="team-role">Liquidación semanal puntual</span>
+            <p>El distribuidor entrega en la ruta acordada y todos los viernes recibe la transferencia de sus ventas directo a su cuenta bancaria.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preguntas Frecuentes (FAQ) -->
+    <section class="section" id="preguntas-frecuentes">
+      <div class="container">
+        <div class="section-badge-center gsap-fade">Resolvemos tus dudas</div>
+        <h2 class="section-title-center gsap-fade">Preguntas Frecuentes</h2>
+        <p class="section-subtitle-center gsap-fade">
+          Todo lo que necesitas saber sobre comisiones, seguridad de pagos y cómo empezar.
+        </p>
+
+        <div class="faq-filter-bar gsap-fade">
+          <button type="button" class="faq-tab-btn active" data-faq-filter="all">Todas</button>
+          <button type="button" class="faq-tab-btn" data-faq-filter="distribuidor">Soy Distribuidor</button>
+          <button type="button" class="faq-tab-btn" data-faq-filter="restaurante">Soy Restaurante</button>
+        </div>
+
+        <div class="faq-list" id="faqList">
+          <!-- FAQ 1 -->
+          <div class="faq-item gsap-faq" data-category="distribuidor">
+            <button type="button" class="faq-question">
+              <span>¿Cuánto cuesta registrarse o subir mi catálogo como distribuidor?</span>
+              <span class="faq-chevron">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <span class="faq-tag">Distribuidores</span>
+                <p><strong>Es 100% gratis.</strong> No cobramos inscripción, mantenimiento ni mensualidades por tener tus productos publicados. Únicamente se descuenta una comisión del <strong>5%</strong> sobre las ventas que efectivamente concretes dentro de la plataforma.</p>
+              </div>
+            </div>
           </div>
 
-          <div class="team-card-visual">
-            <div class="avatar-badge">MM</div>
-            <h4>Marco Mazzini</h4>
-            <span class="team-role">Chief Financial Officer</span>
-            <p>Planificación financiera, modelo de sostenibilidad y métricas operativas.</p>
+          <!-- FAQ 2 -->
+          <div class="faq-item gsap-faq" data-category="distribuidor">
+            <button type="button" class="faq-question">
+              <span>¿Qué garantía tengo de que me van a pagar mis pedidos?</span>
+              <span class="faq-chevron">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <span class="faq-tag">Distribuidores</span>
+                <p>Nunca despachas mercancía sin pago previo. El restaurante paga el total de la orden en línea mediante <strong>Wompi (Banco Agrícola)</strong> <em>antes</em> de que tú saques el pedido de tu bodega. Además, Abasto es operado formalmente en El Salvador por <strong>Lumina Projects, S.A.S. de C.V.</strong> y transferimos tus ventas liquidadas cada viernes directo a tu cuenta bancaria.</p>
+              </div>
+            </div>
           </div>
 
-          <div class="team-card-visual">
-            <div class="avatar-badge">KA</div>
-            <h4>Kathleen Argueta</h4>   
-            <span class="team-role">Chief Operating Officer</span>
-            <p>Incorporación de comercios, validación de catálogos y soporte a clientes.</p>
+          <!-- FAQ 3 -->
+          <div class="faq-item gsap-faq" data-category="restaurante">
+            <button type="button" class="faq-question">
+              <span>¿Cuánto le cuesta al restaurante pedir por Abasto?</span>
+              <span class="faq-chevron">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <span class="faq-tag rest">Restaurantes</span>
+                <p>Crear tu cuenta de restaurante es gratis. Al momento de pagar tu pedido se suma únicamente una tarifa de servicio de plataforma del <strong>3%</strong> sobre el valor de los productos para cubrir el procesamiento tecnológico y la pasarela de pago, manteniendo precios directos de distribuidor.</p>
+              </div>
+            </div>
           </div>
 
-          <div class="team-card-visual"> 
-            <div class="avatar-badge">AD</div>
-            <h4>Alejandro Durón</h4>        
-            <span class="team-role">Chief Information Officer</span>
-            <p>Estructuración de datos, categorías de insumos y reportes analíticos.</p>
+          <!-- FAQ 4 -->
+          <div class="faq-item gsap-faq" data-category="distribuidor">
+            <button type="button" class="faq-question">
+              <span>¿Hay contrato de permanencia o exclusividad?</span>
+              <span class="faq-chevron">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <span class="faq-tag">Distribuidores</span>
+                <p>Ninguno. Puedes seguir atendiendo a tus clientes habituales por tus propios canales sin problema. Si en algún momento quieres pausar productos o retirar tu catálogo de Abasto, puedes hacerlo libremente sin penalizaciones (solo completando las órdenes que ya hayan sido pagadas).</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item gsap-faq" data-category="distribuidor">
+            <button type="button" class="faq-question">
+              <span>¿Tengo que pagar publicidad para que los restaurantes vean mis productos?</span>
+              <span class="faq-chevron">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <span class="faq-tag">Distribuidores</span>
+                <p>No es obligatorio. Todos los distribuidores registrados aparecen en el directorio general por categoría para que los restaurantes los encuentren. Si en algún momento deseas destacar tu marca en posiciones principales de la app, existen espacios promocionales <strong>100% opcionales</strong>.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- FAQ 6 -->
+          <div class="faq-item gsap-faq" data-category="restaurante">
+            <button type="button" class="faq-question">
+              <span>¿Cómo funcionan las entregas y el control de pedidos?</span>
+              <span class="faq-chevron">&#9662;</span>
+            </button>
+            <div class="faq-answer">
+              <div class="faq-answer-inner">
+                <span class="faq-tag rest">Restaurantes & Distribuidores</span>
+                <p>Cada distribuidor establece sus propias zonas de cobertura, días de ruta y montos mínimos de compra, y entrega directamente en tu local. Tanto el restaurante como el distribuidor pueden dar seguimiento al estado del pedido en tiempo real y comunicarse por chat interno dentro de cada orden.</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -512,23 +714,23 @@
     <!-- CTA Final -->
     <section class="section cta-final">
       <div class="container">
-        <div class="cta-banner-glass">
+        <div class="cta-banner-glass gsap-cta">
           <div class="cta-inner">
             <div class="cta-icon-floating">🚀</div>
-            <h2>Comienza a abastecer tu restaurante con orden y claridad</h2>
+            <h2>Empieza hoy sin pagar inscripción</h2>
             <p>
-              Prueba la aplicación web desplegada en Vercel. Regístrate como restaurante o publica tu catálogo como distribuidor.
+              Registra tu restaurante para ordenar insumos con claridad o publica tu catálogo de distribuidor en menos de 5 minutos.
             </p>
             <div class="cta-buttons">
-              <a href="https://abasto-flame.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-lg">
-                <span>Ingresar a abasto-flame.vercel.app</span>
+              <a href="https://abasto-sv.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-lg">
+                <span>Ir a Abasto</span>
                 <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
               </a>
             </div>
             <div class="cta-meta">
-              <span>✓ Catálogo multirubro</span>
-              <span>✓ Chat integrado por pedido</span>
-              <span>✓ Analítica y calificaciones</span>
+              <span>✓ Registro gratis</span>
+              <span>✓ Pagos seguros con Wompi</span>
+              <span>✓ Sin plazos forzosos</span>
             </div>
           </div>
         </div>
@@ -545,49 +747,45 @@
           </div>
           <div class="brand-text">
             <span class="brand-title" style="color:#FFFFFF">ABASTO</span>
-            <span class="brand-subtitle" style="color:#94A3B8">Plataforma B2B</span>
+            <span class="brand-subtitle" style="color:#94A3B8">Compras Mayoristas</span>
           </div>
         </div>
         <p class="footer-desc">
-          Plataforma web para pedidos directos, catálogos digitales, chat interno y analítica de compras para restaurantes y distribuidores en El Salvador.
+          Plataforma salvadoreña que conecta directamente a restaurantes con distribuidores mayoristas verificados.
         </p>
       </div>
 
       <div class="footer-col">
-        <h5>Plataforma Web</h5>
+        <h5>Acceso Rápido</h5>
         <ul class="footer-links-list">
-          <li><a href="https://abasto-flame.vercel.app/" target="_blank" rel="noopener noreferrer">App en Producción</a></li>
-          <li><a href="#probar-app">Acceso Restaurantes</a></li>
-          <li><a href="#probar-app">Acceso Distribuidores</a></li>
+          <li><a href="https://abasto-sv.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir Plataforma Web</a></li>
+          <li><a href="#probar-app">Registro Restaurantes</a></li>
+          <li><a href="#probar-app">Registro Distribuidores</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h5>Módulos</h5>
+        <h5>Información</h5>
         <ul class="footer-links-list">
-          <li><a href="#interactivo">Directorio & Filtros</a></li>
-          <li><a href="#interactivo">Chat & Pedidos</a></li>
-          <li><a href="#interactivo">CRM & Analítica</a></li>
-          <li><a href="#equipo">Equipo Fundador</a></li>
+          <li><a href="#interactivo">Vista Previa</a></li>
+          <li><a href="#como-funciona">Cómo Funciona</a></li>
+          <li><a href="#preguntas-frecuentes">Preguntas Frecuentes</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
-        <h5>Contacto</h5>
+        <h5>Cobertura y Respaldo</h5>
         <p class="contact-line">San Salvador y La Libertad, El Salvador</p>
-        <p class="contact-line">Soporte directo dentro de la plataforma</p>
-        
+        <p class="contact-line">Operado por Lumina Projects, S.A.S. de C.V.</p>
       </div>
     </div>
 
     <div class="footer-bottom">
       <div class="container bottom-row">
-        <p>&copy; 2026 Abasto. Todos los derechos reservados.</p>
-        <p class="legal-note">Plataforma B2B de Abastecimiento Gastronómico</p>
+        <p>&copy; 2026 Abasto &mdash; Lumina Projects, S.A.S. de C.V. Todos los derechos reservados.</p>
+        <p class="legal-note">Plataforma B2B de Abastecimiento en El Salvador</p>
       </div>
     </div>
   </footer>
-
-  <script src="app.js"></script>
 </body>
 </html>
